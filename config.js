@@ -22,6 +22,6 @@ const CONFIG = {
   bank: "Account Holder Name: HINDU OBC FRONT\nAccount Type: Savings\nAccount Number: 0132200100015702\nIFSC Code: PUNB0013220\nMICR Code: 700024418\nBranch: Diamond Harbour, West Bengal",
   facebook: "https://www.facebook.com/HinduOBCFront/",
   instagram: "https://www.instagram.com/HinduOBCFront/",
-  youtube: "",
+  youtube: "https://www.youtube.com/@HinduOBCFront",
   x: "https://x.com/HinduOBCFront/"
 };
