@@ -10,7 +10,7 @@ const CONFIG = {
   // প্রতিটি পেজের আলাদা Google Apps Script Web App-এর /exec লিংক এখানে বসান (ফাঁকা থাকলে "শীঘ্রই চালু হবে" দেখাবে)
   apps: {
     notice:  "",   // নোটিস বোর্ড
-    payment: "",   // অনুদান / পেমেন্ট রসিদ
+    payment: "https://script.google.com/macros/s/AKfycbx5zksl93TbLAE8nxOsx1isudOoT4fEZ83NB3ifAN9ez6SQoiotpPrwx_QFonCt3izh_w/exec",   // অনুদান / পেমেন্ট রসিদ
     join:    "",   // সৈনিক যোগদান
     unit:    ""    // ইউনিট গঠন
   },
