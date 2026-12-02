@@ -4,18 +4,22 @@
    ============================================================ */
 const CONFIG = {
   forms: {
-    join:     "https://forms.gle/ptbhEEaKSBso2PeDA",   // "হিন্দু ওবিসি সৈনিক" হতে চাওয়ার গুগল ফর্ম লিংক
-    unit:     "https://forms.gle/Ejck46gUXLtvRiqA6",   // স্থানীয় ইউনিট গঠনের গুগল ফর্ম লিংক
-    donation: "https://forms.gle/MEXdgC459jrJQuMdA",   // অনুদান / রসিদের জন্য গুগল ফর্ম লিংক
     journal:  "https://forms.gle/BCWSB3A1Qv5jHsVV9",   // মাসিক পত্রিকায় লেখা পাঠানোর গুগল ফর্ম লিংক
     contact:  "https://forms.gle/nAMkJ38qBBmz1mAL7"    // যোগাযোগ / বার্তা পাঠানোর গুগল ফর্ম লিংক
+  },
+  // প্রতিটি পেজের আলাদা Google Apps Script Web App-এর /exec লিংক এখানে বসান (ফাঁকা থাকলে "শীঘ্রই চালু হবে" দেখাবে)
+  apps: {
+    notice:  "",   // নোটিস বোর্ড
+    payment: "https://script.google.com/macros/s/AKfycby6VbFkYIWdP13u5Rjyt4DTa58U9QNUT-wvi6D4YFM8ZArU8Qy1xFoygoXFErKdbwJuLQ/exec",   // অনুদান / পেমেন্ট রসিদ
+    join:    "",   // সৈনিক যোগদান
+    unit:    ""    // ইউনিট গঠন
   },
   phone: "+91 8641066329",        // যেমন "+91 98XXXXXXXX"
   whatsapp: "+91 8641066329",     // যেমন "9198XXXXXXXX" (দেশের কোড সহ, শুধু সংখ্যা)
   email: "info.hinduobcfront@gmail.com",
   address: "Madhabpur, Diamond Harbour, South 24 Parganas, West Bengal-743331",
-  upi: "Under Process",
-  bank: "Under Process",
+  upi: "9163534046m@pnb",
+  bank: "Account Holder Name: HINDU OBC FRONT\nAccount Type: Savings\nAccount Number: 0132200100015702\nIFSC Code: PUNB0013220\nMICR Code: 700024418\nBranch: Diamond Harbour, West Bengal",
   facebook: "https://www.facebook.com/HinduOBCFront/",
   instagram: "https://www.instagram.com/HinduOBCFront/",
   youtube: "",

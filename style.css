@@ -399,3 +399,6 @@ nav a:focus-visible,nav button:focus-visible,.hact a:focus-visible,#mb:focus-vis
 @media(max-width:700px){#cb{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.cb-launch{padding:11px 16px 11px 13px;font-size:16px}
  .cb-panel{position:fixed;right:8px;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(78vh,620px);height:min(78dvh,620px)}
  .cb-m{max-width:92%}}
+
+/* Apps Script পেজ (নোটিস, অনুদান, যোগদান, ইউনিট) */
+.hof-app{display:block;width:100%;min-height:720px;border:0;background:transparent}
