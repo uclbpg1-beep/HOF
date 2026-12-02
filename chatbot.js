@@ -9,6 +9,8 @@
 const C=(typeof CONFIG!=='undefined'?CONFIG:{}),F=C.forms||{};
 const wnum=(C.whatsapp||'').replace(/\D/g,'');
 const form=k=>F[k]||'';
+const IC={chat:'<path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.600A8 8 0 1 1 21 12z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',phone:'<path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',user:'<circle cx="12" cy="8" r="3.500"/><path d="M5 21c0-4.500 3-7 7-7s7 2.500 7 7"/>',ar:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const ic=k=>'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
 const KB=[
  {id:'join',k:['যোগ দিন','যোগদান','সৈনিক','সদস্য','সদস্যপদ','নাম লেখ','নাম লিখ','মেম্বার','join','member','soldier','sainik'],
   a:()=>'হিন্দু ওবিসি সৈনিক হতে চাইলে যোগদান ফর্মে নাম, ফোন, জেলা, ব্লক ও যেকোনো একটি পরিচয়পত্রের (ভোটার কার্ড/আধার/পাসপোর্ট/প্যান) তথ্য দিন। কার্যালয় থেকে আপনার সঙ্গে যোগাযোগ করা হবে।',
@@ -52,10 +54,10 @@ const KB=[
   a:()=>'ফ্রন্টের কর্মসূচি — সম্মেলন, বিডিও অফিসে ডেপুটেশন, মন্ত্রী ও কমিশনের সঙ্গে বৈঠক, বৃক্ষরোপণ ও রাখি বন্ধন — বিবরণ ও ছবি সহ দেখা যাবে।',
   l:()=>[['কর্মসূচি ও লেখা','#events'],['ছবির ঘর','#gallery'],['সংগ্রহশালা','#archive']]},
  {id:'contact',k:['যোগাযোগ','ফোন','নম্বর','মোবাইল','ইমেইল','মেইল','ঠিকানা','অফিস','কার্যালয়','কোথায়','contact','phone','email','mail','address','office','location'],
-  a:()=>['কার্যালয়ের তথ্য:',C.phone&&'☎ '+C.phone,C.email&&'✉ '+C.email,C.address&&'📍 '+C.address].filter(Boolean).join('\n'),
+  a:()=>['কার্যালয়ের তথ্য:',C.phone&&'ফোন: '+C.phone,C.email&&'ইমেইল: '+C.email,C.address&&'ঠিকানা: '+C.address].filter(Boolean).join('\n'),
   l:()=>[['যোগাযোগ পাতা','#contact'],form('contact')&&['বার্তা পাঠানোর ফর্ম',form('contact')]].filter(Boolean)},
  {id:'lang',k:['ভাষা','অনুবাদ','ট্রান্সলেট','হিন্দি','ইংরেজি','english','hindi','translate','language'],
-  a:()=>'সাইটের একদম ওপরের বারে "Select Language" ড্রপডাউন থেকে নিজের ভাষা বেছে নিলে পুরো সাইট সেই ভাষায় অনুবাদ হয় (গুগল অনুবাদের মাধ্যমে, স্বয়ংক্রিয়ভাবে — কিছু শব্দ ভিন্ন হতে পারে)।'},
+  a:()=>'সাইটের একদম ওপরের বারে "Translate" বোতামে চাপ দিয়ে নিজের ভাষা বেছে নিলে পুরো সাইট সেই ভাষায় অনুবাদ হয় (গুগল অনুবাদের মাধ্যমে, স্বয়ংক্রিয়ভাবে — কিছু শব্দ ভিন্ন হতে পারে)।'},
  {id:'trust',k:['বিশ্বাস','ভুয়ো','প্রতারণা','নকল','সত্যি','fake','fraud','scam','genuine','trust'],
   a:()=>'ফ্রন্ট কখনও যাচাইহীন পরিসংখ্যান, ভুয়ো বিজ্ঞপ্তি, বিভ্রান্তিকর আইনি পরামর্শ বা ব্যক্তিগত আক্রমণ প্রকাশ করে না। টাকা পাঠানোর আগে শুধুমাত্র ওয়েবসাইটে প্রকাশিত অফিসিয়াল তথ্য ব্যবহার করুন এবং কার্যালয়ে ফোনে নিশ্চিত হয়ে নিন।',
   l:()=>[['যোগাযোগ','#contact']]}
@@ -67,42 +69,42 @@ const norm=s=>String(s).toLowerCase().replace(/[?।!,.;:()"'“”]/g,' ').repl
 function find(q){const t=norm(q);let best=null,bs=0;KB.forEach(e=>{let s=0;e.k.forEach(w=>{if(t.includes(norm(w)))s+=norm(w).length});if(s>bs){bs=s;best=e}});return bs>=3?best:null}
 const waUrl=()=>{const q=pending.length?pending.join(' | '):(log.filter(x=>x.u).map(x=>x.u).join(' | ')||'');const m='নমস্কার, ওয়েবসাইটের সহায়ক চ্যাটে আমার প্রশ্নের সমাধান হয়নি।'+(q?'\nআমার প্রশ্ন: '+q:'')+'\n(www.hinduobcfront.in থেকে)';return 'https://wa.me/'+wnum+'?text='+encodeURIComponent(m)};
 const root=document.createElement('div');root.id='cb';root.innerHTML=`
-<button type="button" id="cb-open" class="cb-launch" aria-haspopup="dialog" aria-controls="cb-panel" aria-expanded="false"><span class="cb-ic" aria-hidden="true">💬</span><span class="cb-lb">প্রশ্ন করুন</span></button>
-<div id="cb-tip" class="cb-tip" hidden><button type="button" id="cb-tipx" aria-label="বন্ধ করুন">✕</button>কিছু জানতে চান? আমাকে জিজ্ঞাসা করুন 🙏</div>
+<button type="button" id="cb-open" class="cb-launch" aria-haspopup="dialog" aria-controls="cb-panel" aria-expanded="false"><span class="cb-ic" aria-hidden="true">${ic('chat')}</span><span class="cb-lb">প্রশ্ন করুন</span></button>
+<div id="cb-tip" class="cb-tip" hidden><button type="button" id="cb-tipx" aria-label="বন্ধ করুন">${ic('x')}</button>কিছু জানতে চান? আমাকে জিজ্ঞাসা করুন</div>
 <section id="cb-panel" class="cb-panel" role="dialog" aria-label="সহায়ক চ্যাট" hidden>
- <header><span class="cb-av" aria-hidden="true">ॐ</span><div><b>ফ্রন্ট সহায়ক</b><small>সাধারণ প্রশ্নের দ্রুত উত্তর</small></div><button type="button" id="cb-close" aria-label="চ্যাট বন্ধ করুন">✕</button></header>
+ <header><span class="cb-av" aria-hidden="true">ॐ</span><div><b>ফ্রন্ট সহায়ক</b><small>সাধারণ প্রশ্নের দ্রুত উত্তর</small></div><button type="button" id="cb-close" aria-label="চ্যাট বন্ধ করুন">${ic('x')}</button></header>
  <div id="cb-log" class="cb-log" role="log" aria-live="polite"></div>
  <div id="cb-chips" class="cb-chips"></div>
- <form id="cb-form" class="cb-form" autocomplete="off"><label for="cb-in" class="cb-sr">আপনার প্রশ্ন লিখুন</label><input id="cb-in" type="text" placeholder="আপনার প্রশ্ন লিখুন…" maxlength="200"><button type="submit" aria-label="পাঠান">➤</button></form>
+ <form id="cb-form" class="cb-form" autocomplete="off"><label for="cb-in" class="cb-sr">আপনার প্রশ্ন লিখুন</label><input id="cb-in" type="text" placeholder="আপনার প্রশ্ন লিখুন…" maxlength="200"><button type="submit" aria-label="পাঠান">${ic('send')}</button></form>
  <p class="cb-note">এটি স্বয়ংক্রিয় সহায়ক — সাধারণ তথ্য মাত্র, আইনি পরামর্শ নয়। আপনার লেখা কোথাও জমা হয় না।</p>
 </section>`;
 document.body.appendChild(root);
 const L=$('#cb-log');
 function add(cls,node){const d=document.createElement('div');d.className='cb-m '+cls;d.appendChild(node);L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
 function txt(s){const p=document.createElement('div');p.className='cb-t';p.textContent=s;return p}
-function bot(s,links){const w=document.createElement('div');w.appendChild(txt(s));if(links&&links.length){const r=document.createElement('div');r.className='cb-links';links.forEach(([t,h])=>{const a=document.createElement('a');a.textContent=t+' →';a.href=h;if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',()=>{if(innerWidth<700)close()});r.appendChild(a)});w.appendChild(r)}return add('bot',w)}
+function bot(s,links){const w=document.createElement('div');w.appendChild(txt(s));if(links&&links.length){const r=document.createElement('div');r.className='cb-links';links.forEach(([t,h])=>{const a=document.createElement('a');a.innerHTML='<span></span>'+ic('ar');a.firstChild.textContent=t;a.href=h;if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',()=>{if(innerWidth<700)close()});r.appendChild(a)});w.appendChild(r)}return add('bot',w)}
 function user(s){log.push({u:s});add('me',txt(s))}
-function feedback(){const w=document.createElement('div');w.className='cb-fb';w.innerHTML='<span>আপনার সমস্যার সমাধান হয়েছে?</span>';const y=document.createElement('button');y.type='button';y.textContent='✅ হ্যাঁ';const n=document.createElement('button');n.type='button';n.textContent='🙋 না, আরও সাহায্য চাই';
- y.onclick=()=>{w.remove();pending=[];miss=0;bot('ধন্যবাদ! 🙏 আর কিছু জানতে চাইলে নিচে লিখুন বা বিষয় বেছে নিন।')};n.onclick=()=>{w.remove();handoff('ঠিক আছে, আপনাকে সরাসরি কার্যালয়ের সঙ্গে যুক্ত করছি।')};w.append(y,n);add('fb',w)}
+function feedback(){const w=document.createElement('div');w.className='cb-fb';w.innerHTML='<span>আপনার সমস্যার সমাধান হয়েছে?</span>';const y=document.createElement('button');y.type='button';y.innerHTML=ic('check')+' হ্যাঁ';const n=document.createElement('button');n.type='button';n.innerHTML=ic('user')+' না, আরও সাহায্য চাই';
+ y.onclick=()=>{w.remove();pending=[];miss=0;bot('ধন্যবাদ! আর কিছু জানতে চাইলে নিচে লিখুন বা বিষয় বেছে নিন।')};n.onclick=()=>{w.remove();handoff('ঠিক আছে, আপনাকে সরাসরি কার্যালয়ের সঙ্গে যুক্ত করছি।')};w.append(y,n);add('fb',w)}
 function handoff(msg){bot(msg||'এই প্রশ্নের উত্তর আমার কাছে নেই। কার্যালয়ের সঙ্গে সরাসরি কথা বলুন।');const w=document.createElement('div');w.className='cb-ho';
- if(wnum){const a=document.createElement('a');a.className='cb-wa';a.href=waUrl();a.target='_blank';a.rel='noopener';a.innerHTML='<span aria-hidden="true">🟢</span> হোয়াটসঅ্যাপে কার্যালয়কে জানান';w.appendChild(a)}
- if(C.phone){const a=document.createElement('a');a.className='cb-call';a.href='tel:'+C.phone.replace(/[^\d+]/g,'');a.textContent='📞 ফোন করুন: '+C.phone;w.appendChild(a)}
- if(!wnum&&!C.phone&&F.contact){const a=document.createElement('a');a.className='cb-call';a.href=F.contact;a.target='_blank';a.rel='noopener';a.textContent='✉ বার্তা পাঠান';w.appendChild(a)}
+ if(wnum){const a=document.createElement('a');a.className='cb-wa';a.href=waUrl();a.target='_blank';a.rel='noopener';a.innerHTML=ic('chat')+' হোয়াটসঅ্যাপে কার্যালয়কে জানান';w.appendChild(a)}
+ if(C.phone){const a=document.createElement('a');a.className='cb-call';a.href='tel:'+C.phone.replace(/[^\d+]/g,'');a.innerHTML=ic('phone')+'<span></span>';a.lastChild.textContent=' ফোন করুন: '+C.phone;w.appendChild(a)}
+ if(!wnum&&!C.phone&&F.contact){const a=document.createElement('a');a.className='cb-call';a.href=F.contact;a.target='_blank';a.rel='noopener';a.innerHTML=ic('mail')+' বার্তা পাঠান';w.appendChild(a)}
  const note=document.createElement('small');note.textContent='হোয়াটসঅ্যাপ খুললে আপনার প্রশ্ন আগে থেকেই লেখা থাকবে — শুধু "Send" চাপুন।';w.appendChild(note);add('bot',w)}
 function answer(e,q){const a=typeof e.a=='function'?e.a():e.a,l=e.l?e.l():null;miss=0;bot(a,l);if(e.need){pending.push(q);handoff('এই বিষয়ে নিশ্চিত উত্তরের জন্য:')}else feedback()}
 function ask(q){q=q.trim();if(!q)return;L.querySelectorAll('.cb-m.fb').forEach(x=>x.remove());user(q);
  const t=norm(q);
- if(/^(নমস্কার|নমস্তে|প্রণাম|হ্যালো|হাই|হেলো|hi|hello|hey|namaste|namaskar)\b/.test(t)&&t.length<20){bot('নমস্কার 🙏 আমি আপনাকে কীভাবে সাহায্য করতে পারি? নিচের বিষয়গুলি থেকে বেছে নিন বা প্রশ্ন লিখুন।');return}
- if(/^(ধন্যবাদ|thanks|thank you|ok|okay|ঠিক আছে)/.test(t)&&t.length<20){bot('আপনাকেও ধন্যবাদ! 🙏 জয় সনাতন।');return}
+ if(/^(নমস্কার|নমস্তে|প্রণাম|হ্যালো|হাই|হেলো|hi|hello|hey|namaste|namaskar)\b/.test(t)&&t.length<20){bot('নমস্কার! আমি আপনাকে কীভাবে সাহায্য করতে পারি? নিচের বিষয়গুলি থেকে বেছে নিন বা প্রশ্ন লিখুন।');return}
+ if(/^(ধন্যবাদ|thanks|thank you|ok|okay|ঠিক আছে)/.test(t)&&t.length<20){bot('আপনাকেও ধন্যবাদ! জয় সনাতন।');return}
  const e=find(q);
  if(e){answer(e,q);return}
  miss++;pending.push(q);
  if(miss>=2){handoff('দুঃখিত, আমি আপনার প্রশ্নটি বুঝতে পারিনি। কার্যালয়ের সঙ্গে সরাসরি কথা বলুন:')}
  else bot('দুঃখিত, প্রশ্নটি ঠিক বুঝতে পারিনি। অন্য শব্দে লিখে দেখুন (যেমন: "সৈনিক", "অনুদান", "শংসাপত্র", "পত্রিকা", "ঠিকানা"), অথবা নিচের কোনো বিষয় বেছে নিন।')}
 const CH=$('#cb-chips');CHIPS.forEach(([t,id])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{user(t);answer(KB.find(x=>x.id==id),t)};CH.appendChild(b)});
-const wb=document.createElement('button');wb.type='button';wb.className='cb-wchip';wb.textContent='🟢 সরাসরি কার্যালয়ে জানান';wb.onclick=()=>{user('সরাসরি কার্যালয়ে জানাতে চাই');handoff('ঠিক আছে — কার্যালয়ের সঙ্গে যুক্ত হন:')};CH.appendChild(wb);
+const wb=document.createElement('button');wb.type='button';wb.className='cb-wchip';wb.innerHTML=ic('chat')+' সরাসরি কার্যালয়ে জানান';wb.onclick=()=>{user('সরাসরি কার্যালয়ে জানাতে চাই');handoff('ঠিক আছে — কার্যালয়ের সঙ্গে যুক্ত হন:')};CH.appendChild(wb);
 $('#cb-form').addEventListener('submit',e=>{e.preventDefault();const i=$('#cb-in');const v=i.value;i.value='';ask(v)});
-function openIt(){open=true;$('#cb-panel').hidden=false;$('#cb-open').setAttribute('aria-expanded','true');$('#cb-tip').hidden=true;root.classList.add('on');if(!L.children.length)bot('নমস্কার 🙏 আমি হিন্দু ওবিসি ফ্রন্টের সহায়ক। সদস্য হওয়া, ইউনিট গঠন, অনুদান, নথি ও গাইডলাইন নিয়ে সাধারণ প্রশ্নের উত্তর দিতে পারি। সমাধান না হলে কার্যালয়ের হোয়াটসঅ্যাপে যুক্ত করে দেব।');setTimeout(()=>$('#cb-in').focus(),50);try{sessionStorage.setItem('cbTip','1')}catch(e){}}
+function openIt(){open=true;$('#cb-panel').hidden=false;$('#cb-open').setAttribute('aria-expanded','true');$('#cb-tip').hidden=true;root.classList.add('on');if(!L.children.length)bot('নমস্কার! আমি হিন্দু ওবিসি ফ্রন্টের সহায়ক। সদস্য হওয়া, ইউনিট গঠন, অনুদান, নথি ও গাইডলাইন নিয়ে সাধারণ প্রশ্নের উত্তর দিতে পারি। সমাধান না হলে কার্যালয়ের হোয়াটসঅ্যাপে যুক্ত করে দেব।');setTimeout(()=>$('#cb-in').focus(),50);try{sessionStorage.setItem('cbTip','1')}catch(e){}}
 function close(){open=false;$('#cb-panel').hidden=true;$('#cb-open').setAttribute('aria-expanded','false');root.classList.remove('on');$('#cb-open').focus()}
 $('#cb-open').onclick=()=>open?close():openIt();$('#cb-close').onclick=close;$('#cb-tipx').onclick=()=>{$('#cb-tip').hidden=true;try{sessionStorage.setItem('cbTip','1')}catch(e){}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&open)close()});
